@@ -2655,6 +2655,10 @@ body.tv-abierto #m-kb-btn { display: none !important; }
 #tv-overlay .tv-recientes { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-top: -2px; }
 #tv-overlay .tv-recientes::-webkit-scrollbar { display: none; }
 #tv-overlay .tv-recientes button { flex-shrink: 0; border: 1px solid var(--border); background: #fff; border-radius: 14px; padding: 5px 10px; font: 600 12px var(--font); color: var(--text-2); }
+
+/* Stock: filtros de proveedor y departamento */
+body.mobile-layout #view-stock .inv-header > div:last-child { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100%; }
+body.mobile-layout #view-stock .inv-header > div:last-child > * { width: 100% !important; min-width: 0; }
 </style>
 
 <body class="mobile-layout">
@@ -3326,6 +3330,12 @@ body.tv-abierto #m-kb-btn { display: none !important; }
             oninput="renderStockView()">
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="stock-prov-filter" class="settings-input stock-sel" style="width:170px;font-size:12px" onchange="renderStockView()" aria-label="Proveedor">
+            <option value="">Todos los proveedores</option>
+          </select>
+          <select id="stock-depto-filter" class="settings-input stock-sel" style="width:170px;font-size:12px" onchange="renderStockView()" aria-label="Departamento">
+            <option value="">Todos los departamentos</option>
+          </select>
           <select id="stock-filter" class="settings-input" style="width:160px;font-size:12px" onchange="renderStockView()">
             <option value="">Todos los productos</option>
             <option value="low">Stock bajo ⚠</option>
@@ -3792,7 +3802,7 @@ body.tv-abierto #m-kb-btn { display: none !important; }
           </div>
         </div>
         <div style="border-top:1px solid var(--border);padding-top:10px">
-          <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Ventas por proveedor</div>
+          <div style="font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Ventas por proveedor <span style="text-transform:none;letter-spacing:0">· doble clic para ver lo vendido</span></div>
           <div id="gold-d-proveedores" style="display:flex;flex-direction:column;gap:6px"></div>
         </div>
       </div>
@@ -4807,6 +4817,22 @@ body.tv-abierto #m-kb-btn { display: none !important; }
         <button class="btn btn-ghost" onclick="closeModal('modal-cobrar')" style="flex:1">ESC Cancelar</button>
         <button class="btn btn-green" onclick="finalizeSale()" style="flex:2">✓ Cobrar efectivo</button>
       </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- GOLD: lo vendido por proveedor -->
+<div class="modal-overlay" id="modal-gold-prov">
+  <div class="modal">
+    <div class="modal-header">
+      <div><span class="modal-title" id="gold-prov-titulo">Proveedor</span>
+        <div id="gold-prov-sub" style="font-size:12px;color:var(--text-3);margin-top:2px"></div></div>
+      <button class="modal-close" onclick="closeModal('modal-gold-prov')">✕</button>
+    </div>
+    <div class="modal-body" id="gold-prov-body" style="max-height:60vh;overflow-y:auto"></div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="closeModal('modal-gold-prov')">Cerrar</button>
     </div>
   </div>
 </div>
@@ -6940,13 +6966,13 @@ function renderGoldList() {
         <tr onclick="_goldSelRow(this)" ondblclick="showGoldDesglose(${i})">
           <td class="gt-left" style="font-weight:700">${esc(f.label)}</td>
           <td class="gt-monto">$${f.monto.toFixed(2)}</td>
-          ${provs.map(p => f.cuenta[p] ? `<td style="font-weight:700">${f.cuenta[p]}</td>` : '<td class="gt-cero">—</td>').join('')}
+          ${provs.map(p => f.cuenta[p] ? `<td style="font-weight:700;cursor:pointer" title="Doble clic: ver lo vendido" ondblclick="event.stopPropagation();goldVerProveedor(${i}, decodeURIComponent('${encodeURIComponent(p)}'))">${f.cuenta[p]}</td>` : '<td class="gt-cero">—</td>').join('')}
         </tr>`).join('')}
       </tbody>
       <tfoot><tr>
         <td class="gt-left">Total</td>
         <td class="gt-monto">$${totalMonto.toFixed(2)}</td>
-        ${provs.map(p => `<td>${totProv[p]}</td>`).join('')}
+        ${provs.map(p => `<td style="cursor:pointer" title="Doble clic: ver lo vendido en todos los días" ondblclick="goldVerProveedor(null, decodeURIComponent('${encodeURIComponent(p)}'))">${totProv[p]}</td>`).join('')}
       </tr></tfoot>
     </table>
   </div>`;
@@ -6961,6 +6987,7 @@ function _goldSelRow(tr) {
 function showGoldDesglose(idx) {
   const d = _goldDias[idx];
   if (!d) return;
+  window._goldDesgloseIdx = idx;
   const efectivo  = d.entries.filter(h=>h.type==='sale'&&h.payMethod!=='tarjeta').reduce((s,h)=>s+(h.total||0),0);
   const tarjeta   = d.entries.filter(h=>h.type==='sale'&&h.payMethod==='tarjeta').reduce((s,h)=>s+(h.total||0),0);
   const retiros   = d.entries.filter(h=>h.type==='retiro').reduce((s,h)=>s+Math.abs(h.total||0),0);
@@ -6985,13 +7012,63 @@ function showGoldDesglose(idx) {
   document.getElementById('gold-d-depositos').textContent= `$${depositos.toFixed(2)}`;
   document.getElementById('gold-d-proveedores').innerHTML = provList.length
     ? provList.map(([p,v])=>`
-      <div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border);cursor:pointer" title="Doble clic: ver lo vendido" ondblclick="goldVerProveedor(window._goldDesgloseIdx, decodeURIComponent('${encodeURIComponent(p)}'))">
         <span>${p}</span><span style="font-weight:700;color:var(--green)">$${v.toFixed(2)}</span>
       </div>`).join('')
     : '<div style="color:var(--text-3);font-size:12px">Sin datos de proveedor</div>';
 
   document.getElementById('gold-desglose').style.display = 'block';
   document.getElementById('gold-desglose').scrollIntoView({ behavior: 'smooth' });
+}
+
+
+// ── Gold: lo que se vendió de un proveedor (doble clic en un dato) ──
+function goldVerProveedor(idx, prov) {
+  const dias = idx == null ? _goldDias : [_goldDias[idx]].filter(Boolean);
+  if (!dias.length) return;
+  const provDe = _goldProvMap();
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const porProd = {};
+  let tickets = 0, total = 0;
+  dias.forEach(d => d.entries.filter(h => h.type === 'sale').forEach(h => {
+    let enTicket = false;
+    (h.items || []).forEach(it => {
+      if (provDe(it) !== prov) return;
+      enTicket = true;
+      const real = it._qtyReal != null ? it._qtyReal : it.qty;
+      const monto = it._porPrecio ? (it.price || 0) : (it.price || 0) * (it.qty || 0);
+      const k = it.name || '—';
+      if (!porProd[k]) porProd[k] = { nombre: k, cant: 0, um: it.um || '', monto: 0, porPrecio: !!it._porPrecio };
+      porProd[k].cant += Number(it._porPrecio ? real : it.qty) || 0;
+      porProd[k].monto += monto;
+      total += monto;
+    });
+    if (enTicket) tickets++;
+  }));
+  const lista = Object.values(porProd).sort((a, b) => b.monto - a.monto || a.nombre.localeCompare(b.nombre));
+  const titulo = idx == null ? 'Todos los días' : (dias[0].label || dias[0].fecha);
+  const fmtCant = r => r.porPrecio ? `${parseFloat(r.cant.toFixed(3))} ${esc(r.um)}` : `${parseFloat(r.cant.toFixed(3))}`;
+  document.getElementById('gold-prov-titulo').textContent = prov;
+  document.getElementById('gold-prov-sub').textContent = `${titulo} · ${tickets} venta${tickets === 1 ? '' : 's'}`;
+  document.getElementById('gold-prov-body').innerHTML = lista.length ? `
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <thead><tr style="color:var(--text-3);font-size:11px;text-transform:uppercase;letter-spacing:.5px">
+        <th style="text-align:left;padding:6px 4px;border-bottom:1px solid var(--border)">Producto</th>
+        <th style="text-align:center;padding:6px 4px;border-bottom:1px solid var(--border)">Cant.</th>
+        <th style="text-align:right;padding:6px 4px;border-bottom:1px solid var(--border)">Monto</th>
+      </tr></thead>
+      <tbody>${lista.map(r => `<tr>
+        <td style="padding:7px 4px;border-bottom:1px solid var(--border);font-weight:600">${esc(r.nombre)}</td>
+        <td style="padding:7px 4px;border-bottom:1px solid var(--border);text-align:center;font-family:var(--mono)">${fmtCant(r)}</td>
+        <td style="padding:7px 4px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);font-weight:700">$${r.monto.toFixed(2)}</td>
+      </tr>`).join('')}</tbody>
+      <tfoot><tr>
+        <td style="padding:9px 4px;font-weight:800">Total</td>
+        <td></td>
+        <td style="padding:9px 4px;text-align:right;font-family:var(--mono);font-weight:800;color:var(--green)">$${total.toFixed(2)}</td>
+      </tr></tfoot>
+    </table>` : '<div style="color:var(--text-3);text-align:center;padding:20px">Sin ventas de este proveedor</div>';
+  openModal('modal-gold-prov');
 }
 
 function closeGoldDesglose() {
@@ -10496,14 +10573,39 @@ function saveStockFromTicket() {
 }
 
 // Render stock view
+
+// Llena un filtro de Stock con los valores que existen en los productos y conserva la selección
+function _stockLlenarFiltro(id, campo, textoTodos, textoSin) {
+  const sel = document.getElementById(id);
+  if (!sel) return '';
+  const actual = sel.value;
+  const vals = new Set(); let haySin = false;
+  state.products.forEach(p => { const v = String(p[campo] || '').trim(); if (v) vals.add(v); else haySin = true; });
+  const lista = [...vals].sort((a, b) => a.localeCompare(b, 'es'));
+  const firma = lista.join('\u0001') + (haySin ? '\u0002' : '');
+  if (sel.dataset.firma !== firma) {
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    sel.innerHTML = `<option value="">${textoTodos}</option>` +
+      lista.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('') +
+      (haySin ? `<option value="__sin__">${textoSin}</option>` : '');
+    sel.dataset.firma = firma;
+    sel.value = (actual === '__sin__' && haySin) || lista.includes(actual) ? actual : '';
+  }
+  return sel.value;
+}
+
 function renderStockView() {
   const q       = (document.getElementById('stock-search')?.value || '').toLowerCase();
   const filter  = document.getElementById('stock-filter')?.value  || '';
   const tbody   = document.getElementById('stock-tbody');
   if (!tbody) return;
+  const provF   = _stockLlenarFiltro('stock-prov-filter', 'proveedor', 'Todos los proveedores', 'Sin proveedor');
+  const deptoF  = _stockLlenarFiltro('stock-depto-filter', 'depto', 'Todos los departamentos', 'Sin departamento');
 
   let prods = state.products.filter(p => {
     if (q && !_matchProduct(p, q)) return false;
+    if (provF  && (provF  === '__sin__' ? String(p.proveedor || '').trim() !== '' : String(p.proveedor || '').trim() !== provF))  return false;
+    if (deptoF && (deptoF === '__sin__' ? String(p.depto || '').trim()     !== '' : String(p.depto || '').trim()     !== deptoF)) return false;
     if (filter === 'low')  return (p.stock || 0) > 0 && (p.stock || 0) <= (p.stockMin || 0);
     if (filter === 'zero') return (p.stock || 0) <= 0;
     return true;
