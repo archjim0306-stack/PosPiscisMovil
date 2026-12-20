@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Piscis Móvil">
-<meta name="piscis-build" content="20261115050627">
+<meta name="piscis-build" content="20261220151206">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07000d">
 <meta name="description" content="Punto de Venta Piscis — POS con sincronización offline">
@@ -2659,6 +2659,103 @@ body.tv-abierto #m-kb-btn { display: none !important; }
 /* Stock: filtros de proveedor y departamento */
 body.mobile-layout #view-stock .inv-header > div:last-child { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; width: 100%; }
 body.mobile-layout #view-stock .inv-header > div:last-child > * { width: 100% !important; min-width: 0; }
+
+/* ═══ Comisiones ═══ */
+#view-comisiones { padding: 20px; }
+#view-comisiones > * { flex-shrink: 0; }
+body.mobile-layout #view-comisiones { padding: 12px 12px 84px; }
+.cmsb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.cmsb-titulo { font-size: 20px; font-weight: 800; }
+.cmsb-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.cmsb-controles { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.cmsb-controles label { font-size: 11px; font-weight: 600; color: var(--text-3); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+body.mobile-layout .cmsb-controles { grid-template-columns: 1fr 1fr; }
+body.mobile-layout .cmsb-controles label:first-child { grid-column: 1 / -1; }
+.cmsb-actual { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.cmsb-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.cmsb-kpi span { font-size: 11px; color: var(--text-3); font-weight: 600; }
+.cmsb-kpi b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cmsb-kpi-com { border-color: var(--green); background: var(--green-bg); }
+.cmsb-kpi-com b { color: var(--green); }
+.cmsb-tabla-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.cmsb-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cmsb-tabla th { text-align: left; font-size: 11px; font-weight: 600; color: var(--text-3); padding: 10px 12px; background: var(--surface2); border-bottom: 1px solid var(--border); }
+.cmsb-tabla td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.cmsb-tabla .r { text-align: right; }
+.cmsb-tabla .mono { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmsb-tabla .cmsb-com { color: var(--green); font-weight: 800; }
+.cmsb-tabla tfoot td { font-weight: 800; background: var(--surface2); border-bottom: 0; }
+.cmsb-hoy td { background: var(--accent-bg); }
+.cmsb-fecha { font-weight: 600; }
+.cmsb-tag { font-size: 11px; color: var(--accent); font-weight: 700; }
+.cmsb-sem td { background: var(--surface2); font-size: 12px; font-weight: 800; color: var(--text-2); padding: 8px 12px !important; }
+.cmsb-total-sem td { background: var(--green-bg); color: var(--green); font-weight: 800; border-bottom: 2px solid var(--green) !important; }
+.cmsb-total-sem td:last-child { font-size: 18px; }
+.cmsb-tag2 { font-size: 11px; font-weight: 600; color: var(--text-3); }
+.cmsb-vacio { text-align: center; color: var(--text-3); padding: 24px !important; }
+.cmsb-nota { font-size: 11px; color: var(--text-3); margin-top: 8px; }
+body.mobile-layout .cmsb-tabla { display: table !important; white-space: normal !important; }
+
+body.mobile-layout #view-stock .inv-header > div:last-child > .btn-primary { grid-column: 1 / -1; justify-content: center; }
+
+/* ═══ Escanear factura ═══ */
+#fact-overlay { position: fixed; inset: 0; z-index: 100003; display: none; flex-direction: column; background: var(--bg); font-family: var(--font); }
+#fact-overlay.open { display: flex; }
+body.fact-abierto #m-kb-btn { display: none !important; }
+.fact-head { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.fact-head b { font-size: 17px; }
+.fact-head span { font-size: 12px; color: var(--text-3); }
+.fact-x { width: 40px; height: 40px; border-radius: 20px; background: var(--surface2); color: var(--text-2); font-size: 18px; border: 0; }
+.fact-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px; }
+.fact-paso { max-width: 420px; margin: 20px auto 0; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+.fact-paso p { color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.fact-ilus { font-size: 52px; }
+.fact-btn { border: 0; border-radius: 12px; min-height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 15px var(--font); cursor: pointer; }
+.fact-prim { background: var(--accent); color: #fff; }
+.fact-sec { background: var(--accent-bg); color: var(--accent); }
+.fact-ok { background: var(--green); color: #fff; }
+.fact-ok:disabled { opacity: .45; }
+.fact-aviso { font-size: 12px; color: var(--text-3); }
+.fact-fotos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.fact-fotos span { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-bg); border-radius: 12px; padding: 4px 10px; }
+.fact-fotos .fact-btn { width: 100%; margin-top: 4px; }
+.fact-barra { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.fact-barra i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.fact-resumen { font-size: 13px; color: var(--text-2); margin-bottom: 10px; line-height: 1.45; }
+.fact-cuenta { display: inline-block; font-weight: 700; color: var(--accent); }
+.fact-fila { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 8px; }
+.fact-fila.ok { border-color: var(--green); background: var(--green-bg); }
+.fact-fila.sin { border-style: dashed; }
+.fact-fila-top { display: flex; gap: 8px; align-items: flex-start; }
+.fact-prod { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 2px; display: flex; flex-direction: column; gap: 2px; color: var(--text); }
+.fact-prod b { font-size: 15px; }
+.fact-prod small { font-size: 11px; color: var(--text-3); }
+.fact-del { width: 32px; height: 32px; border-radius: 16px; border: 0; background: var(--surface2); color: var(--text-3); flex-shrink: 0; }
+.fact-linea { font-size: 11px; color: var(--text-3); font-style: italic; margin: 4px 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fact-fila-bot { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 8px; }
+.fact-cant { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.fact-cant.duda { border-color: var(--orange); }
+.fact-cant button { width: 42px; height: 42px; border: 0; background: var(--surface2); font-size: 20px; font-weight: 700; color: var(--text-2); }
+.fact-cant input { width: 64px; height: 42px; border: 0; text-align: center; font-size: 18px !important; font-weight: 700; background: none; color: var(--text); }
+.fact-check { min-width: 84px; height: 42px; border-radius: 12px; border: 1.5px solid var(--green); background: var(--surface); color: var(--green); font: 800 15px var(--font); }
+.fact-fila.ok .fact-check { background: var(--green); color: #fff; }
+.fact-check:disabled { border-color: var(--border); color: var(--text-3); }
+.fact-duda { font-size: 11px; color: var(--orange); font-weight: 600; margin-top: 4px; }
+.fact-buscar { margin-top: 8px; }
+.fact-buscar input { width: 100%; padding: 11px 12px; border: 1.5px solid var(--accent); border-radius: 10px; font-size: 16px !important; background: var(--surface); color: var(--text); }
+.fact-res { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.fact-res button { text-align: left; border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; color: var(--text); }
+.fact-res button small { font-size: 11px; color: var(--text-3); }
+.fact-nada { font-size: 12px; color: var(--text-3); padding: 6px; }
+.fact-add { width: 100%; margin: 4px 0 10px; }
+.fact-raw { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+.fact-raw summary { font-size: 13px; font-weight: 700; color: var(--text-2); cursor: pointer; }
+.fact-raw-l { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.fact-raw-l span { flex: 1; min-width: 0; color: var(--text-2); word-break: break-word; }
+.fact-raw-l button { flex-shrink: 0; border: 0; background: var(--accent-bg); color: var(--accent); border-radius: 8px; padding: 6px 10px; font: 700 12px var(--font); }
+.fact-pie { flex-shrink: 0; display: flex; gap: 8px; padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 10px); background: var(--surface); border-top: 1px solid var(--border); }
+.fact-pie .fact-sec { flex: 0 0 auto; }
+.fact-pie .fact-ok { flex: 1; }
 </style>
 
 <body class="mobile-layout">
@@ -2818,6 +2915,10 @@ body.mobile-layout #view-stock .inv-header > div:last-child > * { width: 100% !i
       <div class="nav-item" data-view="gold">
         <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         <span class="nav-label">Gold</span>
+      </div>
+      <div class="nav-item" data-view="comisiones">
+        <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+        <span class="nav-label">Comisiones</span>
       </div>
       <div class="nav-item" data-view="recargas">
         <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
@@ -3342,6 +3443,7 @@ body.mobile-layout #view-stock .inv-header > div:last-child > * { width: 100% !i
             <option value="zero">Sin stock 🔴</option>
           </select>
           <button class="btn btn-pdf btn-sm" onclick="downloadStockPDF()">📄 PDF</button>
+          <button class="btn btn-primary btn-sm" onclick="abrirEscaneoFactura()">📷 Escanear factura</button>
         </div>
       </div>
       <div class="inv-body">
@@ -3813,6 +3915,32 @@ body.mobile-layout #view-stock .inv-header > div:last-child > * { width: 100% !i
     </section>
 
     <!-- ── RECARGAS ── -->
+    <section id="view-comisiones" class="view">
+      <div class="cmsb-head">
+        <div>
+          <div class="cmsb-titulo">Comisiones</div>
+          <div class="cmsb-sub">Tu 6% de lo vendido del proveedor, semana por semana</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="renderComisiones(true, true)" id="cmsb-recargar">🔄 Recargar</button>
+      </div>
+      <div class="cmsb-controles">
+        <label>Proveedor<select id="cmsb-prov" class="form-control" onchange="cmsbCambiarCfg()"></select></label>
+        <label>Semanas<select id="cmsb-semanas" class="form-control" onchange="cmsbCambiarCfg()">
+          <option value="4">Últimas 4</option><option value="8">Últimas 8</option><option value="12">Últimas 12</option><option value="26">Últimas 26</option>
+        </select></label>
+        <label>La semana empieza<select id="cmsb-inicio" class="form-control" onchange="cmsbCambiarCfg()">
+          <option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option>
+        </select></label>
+      </div>
+      <div class="cmsb-actual" id="cmsb-actual"></div>
+      <div class="cmsb-tabla-wrap"><table class="cmsb-tabla">
+        <thead><tr><th>Día</th><th class="r">Vendió</th><th class="r">Comisión 6%</th></tr></thead>
+        <tbody id="cmsb-tbody"><tr><td colspan="3" class="cmsb-vacio">Cargando…</td></tr></tbody>
+        <tfoot id="cmsb-tfoot"></tfoot>
+      </table></div>
+      <div class="cmsb-nota" id="cmsb-nota"></div>
+    </section>
+
     <section id="view-recargas" class="view">
       <div class="view-watermark"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 0 14px;border-bottom:1px solid var(--border);margin-bottom:14px;flex-shrink:0">
@@ -5944,6 +6072,7 @@ function navigateTo(view) {
   if (view === 'prestamos')  renderDeudores();
   if (view === 'maiz')       renderMaizList();
   if (view === 'gold')       { if (!_goldDias.length) loadGoldData(); else renderGoldList(); }
+  if (view === 'comisiones') renderComisiones(true);
   if (view === 'recargas')   { renderRecargas(); }
   if (view === 'presupuestos') { renderPresupuestosGuardados(); renderPresupuestoTicket(); }
   if (view === 'proveedores') renderProveedores();
@@ -7069,6 +7198,154 @@ function goldVerProveedor(idx, prov) {
       </tr></tfoot>
     </table>` : '<div style="color:var(--text-3);text-align:center;padding:20px">Sin ventas de este proveedor</div>';
   openModal('modal-gold-prov');
+}
+
+
+// ══════════════════════════════════════════
+// COMISIONES — 6% semanal de lo vendido de un proveedor
+// ══════════════════════════════════════════
+const _CMSB_PCT = 0.06;
+const _CMSB_KEY = 'piscis_comisiones_cfg';
+const _cmsbDias = {};          // 'YYYY-MM-DD' → entries archivadas
+let _cmsbCargando = false;
+
+function _cmsbCfg() {
+  let c = {};
+  try { c = JSON.parse(localStorage.getItem(_CMSB_KEY) || '{}') || {}; } catch (e) {}
+  return { prov: c.prov || '', semanas: Number(c.semanas) || 8, inicio: c.inicio != null ? Number(c.inicio) : 1 };
+}
+function _cmsbGuardar(c) { try { localStorage.setItem(_CMSB_KEY, JSON.stringify(c)); } catch (e) {} }
+
+function _cmsbIso(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function _cmsbInicioSemana(d, inicio) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - ((x.getDay() - inicio + 7) % 7));
+  return x;
+}
+function _cmsbRango(ini) {
+  const fin = new Date(ini); fin.setDate(fin.getDate() + 6);
+  const f = (d, y) => d.toLocaleDateString('es-MX', y ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });
+  return `${f(ini)} – ${f(fin, true)}`;
+}
+
+function _cmsbLlenarProveedores(cfg) {
+  const sel = document.getElementById('cmsb-prov');
+  const provs = [...new Set(state.products.map(p => String(p.proveedor || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+  if (!cfg.prov || !provs.includes(cfg.prov)) {
+    cfg.prov = provs.find(p => /bienestar/i.test(p)) || provs[0] || '';
+    _cmsbGuardar(cfg);
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  sel.innerHTML = provs.length ? provs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('') : '<option value="">Sin proveedores</option>';
+  sel.value = cfg.prov;
+}
+
+function cmsbCambiarCfg() {
+  const c = _cmsbCfg();
+  c.prov = document.getElementById('cmsb-prov').value;
+  c.semanas = Number(document.getElementById('cmsb-semanas').value) || 8;
+  c.inicio = Number(document.getElementById('cmsb-inicio').value);
+  _cmsbGuardar(c);
+  renderComisiones(true);
+}
+
+async function _cmsbCargarDias(fechas, forzar) {
+  if (!window._firebaseReady || !window._mCol) return;
+  const faltan = fechas.filter(f => forzar || !_cmsbDias[f]);
+  if (!faltan.length) return;
+  const { getDocs } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js');
+  await Promise.all(faltan.map(async f => {
+    try {
+      const snap = await getDocs(window._mCol(`historial_dias/${f}/entries`));
+      _cmsbDias[f] = snap.docs.map(d => d.data());
+    } catch (e) { if (!_cmsbDias[f]) _cmsbDias[f] = []; }
+  }));
+}
+
+// Lo vendido del proveedor en un día (con el descuento del ticket aplicado)
+function _cmsbVentaDia(entries, prov, provDe) {
+  let suma = 0;
+  (entries || []).forEach(h => {
+    if (h.type !== 'sale') return;
+    const items = h.items || [];
+    const sub = it => it._porPrecio ? (Number(it.price) || 0) : (Number(it.price) || 0) * (Number(it.qty) || 0);
+    const bruto = items.reduce((s, it) => s + sub(it), 0);
+    const factor = bruto > 0 && Number(h.total) > 0 && Number(h.total) < bruto ? Number(h.total) / bruto : 1;
+    items.forEach(it => { if (provDe(it) === prov) suma += sub(it) * factor; });
+  });
+  return suma;
+}
+
+async function renderComisiones(cargar, forzar) {
+  const tbody = document.getElementById('cmsb-tbody');
+  if (!tbody) return;
+  const cfg = _cmsbCfg();
+  _cmsbLlenarProveedores(cfg);
+  document.getElementById('cmsb-semanas').value = String(cfg.semanas);
+  document.getElementById('cmsb-inicio').value = String(cfg.inicio);
+
+  const hoy = new Date();
+  const hoyIso = _cmsbIso(hoy);
+  const semanaActual = _cmsbInicioSemana(hoy, cfg.inicio);
+  const semanas = [];
+  for (let i = 0; i < cfg.semanas; i++) { const s = new Date(semanaActual); s.setDate(s.getDate() - 7 * i); semanas.push(s); }
+  const fechas = [];
+  const masVieja = new Date(semanas[semanas.length - 1]);
+  for (let d = new Date(masVieja); d <= hoy; d.setDate(d.getDate() + 1)) { const f = _cmsbIso(d); if (f !== hoyIso) fechas.push(f); }
+
+  const pintar = () => {
+    const provDe = _goldProvMap();
+    const filas = semanas.map(ini => {
+      const dias = [];
+      for (let k = 0; k < 7; k++) {
+        const d = new Date(ini); d.setDate(d.getDate() + k);
+        const f = _cmsbIso(d);
+        if (f > hoyIso) break;
+        const v = _cmsbVentaDia(f === hoyIso ? state.historial : _cmsbDias[f], cfg.prov, provDe);
+        dias.push({ d, f, ventas: v, comision: v * _CMSB_PCT });
+      }
+      const ventas = dias.reduce((s, x) => s + x.ventas, 0);
+      const fin = new Date(ini); fin.setDate(fin.getDate() + 6);
+      const finIso = _cmsbIso(fin);
+      // La semana se cierra al pasar su último día, o ese mismo día al hacer el corte de caja
+      const cerrada = finIso < hoyIso || (finIso === hoyIso && !!state._corteDone);
+      return { ini, fin, dias, ventas, comision: ventas * _CMSB_PCT, cerrada };
+    });
+    const actual = filas[0];
+    document.getElementById('cmsb-actual').innerHTML = cfg.prov ? `
+      <div class="cmsb-kpi"><span>Esta semana · ventas</span><b>$${actual.ventas.toFixed(2)}</b></div>
+      <div class="cmsb-kpi cmsb-kpi-com"><span>Tu comisión 6%</span><b>$${actual.comision.toFixed(2)}</b></div>` : '';
+    const nomDia = d => { const t = d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'short' }); return t.charAt(0).toUpperCase() + t.slice(1); };
+    const diaNum = d => d.getDate();
+    const mes = d => d.toLocaleDateString('es-MX', { month: 'short' });
+    tbody.innerHTML = cfg.prov ? filas.map((w, i) => `
+      <tr class="cmsb-sem"><td colspan="3">${i === 0 ? 'Semana en curso · ' : ''}${_cmsbRango(w.ini)}</td></tr>
+      ${w.dias.map(x => `
+      <tr class="${x.f === hoyIso ? 'cmsb-hoy' : ''}">
+        <td><div class="cmsb-fecha">${nomDia(x.d)}</div>${x.f === hoyIso ? '<div class="cmsb-tag">Hoy</div>' : ''}</td>
+        <td class="r mono">$${x.ventas.toFixed(2)}</td>
+        <td class="r mono cmsb-com">$${x.comision.toFixed(2)}</td>
+      </tr>`).join('')}
+      ${w.cerrada ? `
+      <tr class="cmsb-total-sem">
+        <td colspan="2">Comisión total del ${diaNum(w.ini)}${mes(w.ini) !== mes(w.fin) ? ' ' + mes(w.ini) : ''} al ${diaNum(w.fin)} ${mes(w.fin)}<div class="cmsb-tag2">Vendido $${w.ventas.toFixed(2)}</div></td>
+        <td class="r mono">$${w.comision.toFixed(2)}</td>
+      </tr>` : ''}`).join('') : '<tr><td colspan="3" class="cmsb-vacio">Asigna un proveedor a tus productos para calcular comisiones</td></tr>';
+    const tv = filas.reduce((s, f) => s + f.ventas, 0);
+    document.getElementById('cmsb-tfoot').innerHTML = cfg.prov ? `<tr><td>Total ${cfg.semanas} semanas</td><td class="r mono">$${tv.toFixed(2)}</td><td class="r mono cmsb-com">$${(tv * _CMSB_PCT).toFixed(2)}</td></tr>` : '';
+    document.getElementById('cmsb-nota').textContent = _cmsbCargando ? 'Cargando días anteriores…' :
+      (window._firebaseReady ? 'Calculado sobre lo cobrado de los productos de ' + cfg.prov + ' (con descuentos aplicados).' : 'Sin conexión a la base: solo se muestra lo de hoy.');
+  };
+
+  pintar();
+  if (!cargar || _cmsbCargando) return;
+  _cmsbCargando = true;
+  const btn = document.getElementById('cmsb-recargar'); if (btn) btn.textContent = '⏳ Cargando…';
+  pintar();
+  try { await _cmsbCargarDias(fechas, forzar); } catch (e) { console.warn('[Comisiones]', e); }
+  _cmsbCargando = false;
+  if (btn) btn.textContent = '🔄 Recargar';
+  if (state.currentView === 'comisiones') pintar();
 }
 
 function closeGoldDesglose() {
@@ -9357,6 +9634,7 @@ function realizarCorte() {
     const timeStr  = new Date().toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' });
 
     state._corteDone = true;
+    if (state.currentView === 'comisiones' && typeof renderComisiones === 'function') renderComisiones(false);
 
     document.getElementById('corte-action-zone').style.display = 'none';
     const doneEl = document.getElementById('corte-done');
@@ -12332,7 +12610,7 @@ _safeFocus(searchInput);
 
 // ── Swipe horizontal para cambiar de vista ────────────────────
 (function initSwipe() {
-  const VIEWS = ['ventas','historial','stats','caja','productos','prestamos','stock','inventario','maiz','presupuestos','proveedores','gold','recargas','auditoria','tickets','cierre','ajustes'];
+  const VIEWS = ['ventas','historial','stats','caja','productos','prestamos','stock','inventario','maiz','presupuestos','proveedores','gold','comisiones','recargas','auditoria','tickets','cierre','ajustes'];
   let sx = 0, sy = 0, st = 0;
   document.addEventListener('touchstart', e => {
     sx = e.touches[0].clientX;
@@ -15479,7 +15757,7 @@ window.addEventListener('online',  () => showToast('Conexión restaurada — sub
 
   // ── 10. Después de navegar ──
   // ── 9. Barra superior: ‹ ventana anterior · Título · siguiente › ──
-  const ORDEN = ['ventas','historial','stats','caja','productos','prestamos','stock','inventario','maiz','presupuestos','proveedores','gold','recargas','auditoria','tickets','cierre','ajustes'];
+  const ORDEN = ['ventas','historial','stats','caja','productos','prestamos','stock','inventario','maiz','presupuestos','proveedores','gold','comisiones','recargas','auditoria','tickets','cierre','ajustes'];
   function nombreVista(v) {
     const n = document.querySelector(`#sidebar .nav-item[data-view="${v}"] .nav-label`);
     return n ? n.textContent.trim() : v;
@@ -15879,6 +16157,352 @@ window.addEventListener('online',  () => showToast('Conexión restaurada — sub
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<div id="fact-overlay" role="dialog" aria-modal="true" aria-label="Escanear factura">
+  <div class="fact-head">
+    <div><b>Escanear factura</b><br><span id="fact-sub">Toma foto del pedido que te llegó</span></div>
+    <button type="button" class="fact-x" onclick="cerrarEscaneoFactura()" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="fact-scroll" id="fact-scroll">
+    <div id="fact-paso-foto" class="fact-paso">
+      <div class="fact-ilus">🧾</div>
+      <p>Toma la foto con buena luz, de frente y que se lean los renglones de productos. Si la factura tiene varias hojas, agrega una foto por hoja.</p>
+      <div class="fact-fotos" id="fact-fotos"></div>
+      <label class="fact-btn fact-prim">📷 Tomar foto<input type="file" accept="image/*" capture="environment" hidden onchange="factAgregarFotos(this)"></label>
+      <label class="fact-btn fact-sec">🖼 Elegir de mis fotos<input type="file" accept="image/*" multiple hidden onchange="factAgregarFotos(this)"></label>
+      <div class="fact-aviso">La primera vez necesita internet para descargar el lector de texto.</div>
+    </div>
+    <div id="fact-paso-leyendo" class="fact-paso" style="display:none">
+      <div class="fact-ilus">🔎</div>
+      <p id="fact-progreso-txt">Leyendo factura…</p>
+      <div class="fact-barra"><i id="fact-barra"></i></div>
+    </div>
+    <div id="fact-paso-lista" style="display:none">
+      <div class="fact-resumen" id="fact-resumen"></div>
+      <div id="fact-lista"></div>
+      <button type="button" class="fact-btn fact-sec fact-add" onclick="factAgregarManual()">＋ Agregar producto que faltó</button>
+      <details class="fact-raw" id="fact-raw-wrap"><summary id="fact-raw-sum">Renglones que no reconocí</summary><div id="fact-raw"></div></details>
+    </div>
+  </div>
+  <div class="fact-pie" id="fact-pie" style="display:none">
+    <button type="button" class="fact-btn fact-sec" onclick="factMarcarTodos()">Marcar todos OK</button>
+    <button type="button" class="fact-btn fact-ok" id="fact-sumar" onclick="factSumarStock()" disabled>Sumar al stock</button>
+  </div>
+</div>
+<script id="factura-js">
+(function () {
+  let fotos = [];      // Blob[]
+  let filas = [];      // {id, prod, qty, ok, linea, como}
+  let crudos = [];     // renglones sin reconocer
+  let seq = 0;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+
+  function paso(n) {
+    $('fact-paso-foto').style.display = n === 'foto' ? '' : 'none';
+    $('fact-paso-leyendo').style.display = n === 'leyendo' ? '' : 'none';
+    $('fact-paso-lista').style.display = n === 'lista' ? '' : 'none';
+    $('fact-pie').style.display = n === 'lista' ? '' : 'none';
+  }
+
+  window.abrirEscaneoFactura = function () {
+    fotos = []; filas = []; crudos = [];
+    $('fact-fotos').innerHTML = '';
+    $('fact-sub').textContent = 'Toma foto del pedido que te llegó';
+    paso('foto');
+    $('fact-overlay').classList.add('open');
+    document.body.classList.add('fact-abierto');
+  };
+  window.cerrarEscaneoFactura = function (sinPreguntar) {
+    if (!sinPreguntar && filas.length && typeof _dialogo === 'function') {
+      _dialogo({ titulo: 'Salir sin guardar', mensaje: 'La lista de la factura no se sumó al stock. ¿Salir de todos modos?', aceptar: 'Salir', cancelar: 'Seguir revisando' })
+        .then(r => { if (r !== null) window.cerrarEscaneoFactura(true); });
+      return;
+    }
+    $('fact-overlay').classList.remove('open');
+    document.body.classList.remove('fact-abierto');
+    fotos = []; filas = []; crudos = [];
+  };
+
+  window.factAgregarFotos = function (input) {
+    const nuevas = [...(input.files || [])];
+    input.value = '';
+    if (!nuevas.length) return;
+    fotos.push(...nuevas);
+    $('fact-fotos').innerHTML = fotos.map((f, i) => `<span>Hoja ${i + 1} ✓</span>`).join('') +
+      `<button type="button" class="fact-btn fact-ok" onclick="factLeer()">Leer ${fotos.length} hoja${fotos.length > 1 ? 's' : ''}</button>`;
+  };
+
+  // ── Lector de texto (Tesseract.js, se descarga la primera vez) ──
+  let lectorListo = null;
+  function cargarLector() {
+    if (window.Tesseract) return Promise.resolve();
+    if (lectorListo) return lectorListo;
+    lectorListo = new Promise((ok, mal) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      s.onload = ok; s.onerror = () => { lectorListo = null; mal(new Error('No se pudo descargar el lector (¿sin internet?)')); };
+      document.head.appendChild(s);
+    });
+    return lectorListo;
+  }
+  // Mejora la foto: tamaño adecuado, gris y más contraste
+  function prepararImagen(blob) {
+    return new Promise((ok, mal) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const max = 2200, esc = Math.min(1, max / Math.max(img.width, img.height)), escMin = Math.max(1, 1400 / Math.max(img.width, img.height));
+        const k = Math.min(Math.max(esc, escMin), 2);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const x = c.getContext('2d');
+        x.drawImage(img, 0, 0, c.width, c.height);
+        const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+        let mn = 255, mx = 0;
+        for (let i = 0; i < p.length; i += 16) { const g = p[i] * .299 + p[i+1] * .587 + p[i+2] * .114; if (g < mn) mn = g; if (g > mx) mx = g; }
+        const rango = Math.max(40, mx - mn);
+        for (let i = 0; i < p.length; i += 4) {
+          let g = (p[i] * .299 + p[i+1] * .587 + p[i+2] * .114 - mn) * 255 / rango;
+          g = g < 0 ? 0 : g > 255 ? 255 : g;
+          p[i] = p[i+1] = p[i+2] = g;
+        }
+        x.putImageData(d, 0, 0);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => ok(b), 'image/png');
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); mal(new Error('No se pudo abrir la foto')); };
+      img.src = url;
+    });
+  }
+
+  window.factLeer = async function () {
+    if (!fotos.length) return;
+    paso('leyendo');
+    const txt = $('fact-progreso-txt'), barra = $('fact-barra');
+    const avance = (t, v) => { txt.textContent = t; barra.style.width = Math.round(v * 100) + '%'; };
+    let worker = null;
+    try {
+      avance('Preparando lector de texto…', 0.03);
+      await cargarLector();
+      let hoja = 0;
+      worker = await Tesseract.createWorker('spa', 1, {
+        logger: m => {
+          if (m.status === 'recognizing text') avance(`Leyendo hoja ${hoja} de ${fotos.length}…`, ((hoja - 1) + (m.progress || 0)) / fotos.length);
+          else if (/load|initializ/i.test(m.status || '')) avance('Preparando lector de texto…', 0.05);
+        }
+      });
+      const lineas = [];
+      for (hoja = 1; hoja <= fotos.length; hoja++) {
+        avance(`Leyendo hoja ${hoja} de ${fotos.length}…`, (hoja - 1) / fotos.length);
+        const img = await prepararImagen(fotos[hoja - 1]);
+        const r = await worker.recognize(img);
+        String(r.data.text || '').split('\n').forEach(l => { if (l.trim()) lineas.push(l.trim()); });
+      }
+      await worker.terminate(); worker = null;
+      interpretar(lineas);
+      paso('lista');
+      pintar();
+    } catch (e) {
+      if (worker) { try { await worker.terminate(); } catch (_) {} }
+      showToast(e.message || 'No se pudo leer la factura', 'error');
+      paso('foto');
+    }
+  };
+
+  // ── Reconocer productos y cantidades ──
+  function indice() {
+    const porCodigo = new Map(), porClave = new Map(), tokens = [];
+    state.products.forEach(p => {
+      const c = String(p.code || '').trim();
+      if (c) { porCodigo.set(c, p); porCodigo.set(c.replace(/^0+/, ''), p); }
+      const k = String(p.clave || '').trim().toLowerCase();
+      if (k.length >= 3) porClave.set(k, p);
+      const t = norm(p.name).split(' ').filter(w => w.length >= 3);
+      if (t.length) tokens.push({ p, t });
+    });
+    return { porCodigo, porClave, tokens };
+  }
+  function parecido(a, b) {
+    if (a === b) return true;
+    if (a.length >= 4 && b.length >= 4 && (a.startsWith(b) || b.startsWith(a))) return true;
+    if (a.length >= 5 && Math.abs(a.length - b.length) <= 1) {
+      let i = 0, j = 0, dif = 0;
+      while (i < a.length && j < b.length) {
+        if (a[i] === b[j]) { i++; j++; continue; }
+        if (++dif > 1) return false;
+        if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+      }
+      return dif + (a.length - i) + (b.length - j) <= 1;
+    }
+    return false;
+  }
+  const IGNORAR = /\b(sub ?total|total|iva|i\.v\.a|importe con letra|rfc|folio|fecha|cliente|domicilio|telefono|pagina|forma de pago|metodo de pago|cfdi|sello|cadena)\b/i;
+  function cantidadDe(linea, quitar) {
+    let l = ' ' + linea + ' ';
+    quitar.forEach(q => { if (q) l = l.split(q).join(' '); });
+    const toks = l.split(/\s+/).filter(Boolean);
+    for (const t of toks) {
+      const m = t.match(/^(\d{1,4})(?:pz|pzs|pza|pzas|cj|cja|u|und)?[.:]?$/i);
+      if (m) { const n = parseInt(m[1], 10); if (n > 0 && n <= 5000) return { n, seguro: true }; }
+    }
+    return { n: 1, seguro: false };
+  }
+  function interpretar(lineas) {
+    const ix = indice();
+    const encontrados = new Map();
+    crudos = [];
+    lineas.forEach(linea => {
+      const ln = norm(linea);
+      let prod = null, como = '', quitar = [];
+      // 1) código de barras
+      (linea.match(/\d{8,14}/g) || []).some(d => {
+        const p = ix.porCodigo.get(d) || ix.porCodigo.get(d.replace(/^0+/, ''));
+        if (p) { prod = p; como = 'código'; quitar.push(d); return true; }
+      });
+      // 2) clave
+      if (!prod) linea.split(/[\s|]+/).some(t => {
+        const p = ix.porClave.get(t.toLowerCase().replace(/[^\w-]/g, ''));
+        if (p) { prod = p; como = 'clave'; quitar.push(t); return true; }
+      });
+      // 3) nombre parecido
+      if (!prod && !IGNORAR.test(linea)) {
+        const lt = ln.split(' ').filter(w => w.length >= 3 && !/^\d+$/.test(w));
+        if (lt.length) {
+          let mejor = null, mejorS = 0;
+          ix.tokens.forEach(({ p, t }) => {
+            let hit = 0; t.forEach(w => { if (lt.some(x => parecido(x, w))) hit++; });
+            const s = hit / t.length;
+            if (hit >= 1 && (s > mejorS || (s === mejorS && mejor && t.length > norm(mejor.name).split(' ').length))) { mejorS = s; mejor = p; }
+          });
+          if (mejor && mejorS >= 0.6) { prod = mejor; como = 'nombre'; }
+        }
+      }
+      if (prod) {
+        const c = cantidadDe(linea, quitar);
+        const k = String(prod.id);
+        if (encontrados.has(k)) { const f = encontrados.get(k); f.qty += c.n; f.linea += '\n' + linea; f.dudosa = f.dudosa || !c.seguro; }
+        else encontrados.set(k, { id: ++seq, prod, qty: c.n, ok: false, linea, como, dudosa: !c.seguro });
+      } else if (/[a-z]{3,}/i.test(linea) && /\d/.test(linea) && linea.length >= 8 && !IGNORAR.test(linea)) {
+        crudos.push(linea);
+      }
+    });
+    filas = [...encontrados.values()];
+  }
+
+  // ── Lista para revisar ──
+  function pintar() {
+    const listos = filas.filter(f => f.ok).length;
+    $('fact-sub').textContent = filas.length ? `${filas.length} producto${filas.length > 1 ? 's' : ''} detectado${filas.length > 1 ? 's' : ''}` : 'No encontré productos';
+    $('fact-resumen').innerHTML = filas.length
+      ? `Revisa cada producto y su cantidad. Corrige lo que esté mal y toca <b>✓</b> cuando esté bien. <span class="fact-cuenta">${listos} de ${filas.length} listos</span>`
+      : 'No reconocí productos de tu catálogo en la foto. Puedes agregarlos a mano o volver a tomar la foto con más luz.';
+    $('fact-lista').innerHTML = filas.map(f => `
+      <div class="fact-fila ${f.ok ? 'ok' : ''} ${f.prod ? '' : 'sin'}" data-id="${f.id}">
+        <div class="fact-fila-top">
+          <button type="button" class="fact-prod" onclick="factCambiarProducto(${f.id})">
+            <b>${f.prod ? esc(f.prod.name) : 'Elegir producto…'}</b>
+            <small>${f.prod ? `${esc(f.prod.code || 'sin código')} · stock actual ${f.prod.stock || 0}` : 'toca para buscar'}${f.como ? ` · por ${f.como}` : ''} ✎</small>
+          </button>
+          <button type="button" class="fact-del" onclick="factQuitar(${f.id})" aria-label="Quitar">✕</button>
+        </div>
+        <div id="fact-buscar-${f.id}"></div>
+        ${f.linea ? `<div class="fact-linea">“${esc(f.linea.split('\n')[0])}”</div>` : ''}
+        <div class="fact-fila-bot">
+          <div class="fact-cant ${f.dudosa && !f.ok ? 'duda' : ''}">
+            <button type="button" onclick="factCant(${f.id},-1)">−</button>
+            <input type="number" inputmode="numeric" data-kb-libre min="1" value="${f.qty}" onchange="factCantSet(${f.id}, this.value)" aria-label="Unidades">
+            <button type="button" onclick="factCant(${f.id},1)">＋</button>
+          </div>
+          <button type="button" class="fact-check" onclick="factOk(${f.id})" ${f.prod ? '' : 'disabled'}>${f.ok ? '✓ OK' : '✓'}</button>
+        </div>
+        ${f.dudosa && !f.ok ? '<div class="fact-duda">No vi claro la cantidad; revísala</div>' : ''}
+      </div>`).join('');
+    $('fact-raw-wrap').style.display = crudos.length ? '' : 'none';
+    $('fact-raw-sum').textContent = `Renglones que no reconocí (${crudos.length})`;
+    $('fact-raw').innerHTML = crudos.map((l, i) => `<div class="fact-raw-l"><span>${esc(l)}</span><button type="button" onclick="factDesdeCrudo(${i})">Asignar</button></div>`).join('');
+    const todos = filas.length > 0 && filas.every(f => f.ok && f.prod && f.qty > 0);
+    const b = $('fact-sumar');
+    b.disabled = !todos;
+    b.textContent = todos ? `Sumar al stock (${filas.reduce((s, f) => s + f.qty, 0)} unidades)` : `Sumar al stock (${listos}/${filas.length} OK)`;
+  }
+  const fila = id => filas.find(f => f.id === id);
+  window.factOk = id => { const f = fila(id); if (f && f.prod) { f.ok = !f.ok; pintar(); } };
+  window.factQuitar = id => { filas = filas.filter(f => f.id !== id); pintar(); };
+  window.factCant = (id, d) => { const f = fila(id); if (!f) return; f.qty = Math.max(1, (f.qty || 0) + d); f.ok = false; pintar(); };
+  window.factCantSet = (id, v) => { const f = fila(id); if (!f) return; const n = parseInt(v, 10); f.qty = n > 0 ? n : 1; f.ok = false; pintar(); };
+  window.factMarcarTodos = () => { filas.forEach(f => { if (f.prod && f.qty > 0) f.ok = true; }); pintar(); };
+
+  // Buscar y cambiar el producto de un renglón
+  window.factCambiarProducto = function (id) {
+    const box = $('fact-buscar-' + id);
+    if (!box) return;
+    if (box.innerHTML) { box.innerHTML = ''; return; }
+    box.innerHTML = `<div class="fact-buscar"><input type="text" data-kb-libre placeholder="Buscar por nombre, código o clave" autocomplete="off"><div class="fact-res"></div></div>`;
+    const inp = box.querySelector('input'), res = box.querySelector('.fact-res');
+    const f = fila(id);
+    inp.value = f && f.linea ? '' : '';
+    const buscar = () => {
+      const q = inp.value.trim();
+      if (!q) { res.innerHTML = ''; return; }
+      const r = state.products.filter(p => _matchProduct(p, q)).slice(0, 8);
+      res.innerHTML = r.length ? r.map(p => `<button type="button" data-id="${esc(p.id)}"><b>${esc(p.name)}</b><small>${esc(p.code || '')}${p.clave ? ' · ' + esc(p.clave) : ''}</small></button>`).join('') : '<div class="fact-nada">Sin resultados</div>';
+      res.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        const p = state.products.find(x => String(x.id) === b.dataset.id);
+        const ff = fila(id); if (!p || !ff) return;
+        const otra = filas.find(x => x !== ff && x.prod && String(x.prod.id) === String(p.id));
+        if (otra) { otra.qty += ff.qty; otra.ok = false; filas = filas.filter(x => x !== ff); }
+        else { ff.prod = p; ff.como = 'manual'; ff.ok = false; }
+        pintar();
+      }));
+    };
+    inp.addEventListener('input', buscar);
+    setTimeout(() => inp.focus(), 50);
+  };
+  window.factAgregarManual = function () {
+    const f = { id: ++seq, prod: null, qty: 1, ok: false, linea: '', como: '', dudosa: false };
+    filas.push(f); pintar();
+    window.factCambiarProducto(f.id);
+    const el = document.querySelector(`.fact-fila[data-id="${f.id}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+  window.factDesdeCrudo = function (i) {
+    const l = crudos[i]; if (l == null) return;
+    crudos.splice(i, 1);
+    const c = cantidadDe(l, []);
+    const f = { id: ++seq, prod: null, qty: c.n, ok: false, linea: l, como: '', dudosa: !c.seguro };
+    filas.push(f); pintar();
+    window.factCambiarProducto(f.id);
+    const el = document.querySelector(`.fact-fila[data-id="${f.id}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+
+  // ── Sumar al stock (mismo registro que el modo Stock) ──
+  window.factSumarStock = function () {
+    if (!filas.length || !filas.every(f => f.ok && f.prod && f.qty > 0)) { showToast('Marca todos los productos como OK', 'warn'); return; }
+    const items = [];
+    filas.forEach(f => {
+      const prod = state.products.find(p => String(p.id) === String(f.prod.id));
+      if (!prod) return;
+      prod.stock = (prod.stock || 0) + f.qty;
+      dbSaveProduct(prod);
+      items.push({ prodId: prod.id, code: prod.code || '', name: prod.name, qty: f.qty, price: prod.price || 0, um: prod.um || 'PZA' });
+    });
+    const total = items.reduce((s, i) => s + i.qty, 0);
+    const entry = {
+      id: Date.now(), folio: 'FACT-' + String(Date.now()).slice(-6),
+      type: 'stock', time: now(), total,
+      razon: 'Factura escaneada: ' + items.map(i => `${i.name} x${i.qty}`).join(', '),
+      items,
+    };
+    state.historial.unshift(entry);
+    dbSaveHistorial(entry);
+    showToast(`Stock actualizado — ${items.length} producto(s), ${total} unidades`, 'success');
+    window.cerrarEscaneoFactura(true);
+    renderStockView();
+    if (state.currentView === 'historial') renderHistorial();
+  };
 })();
 </script>
 </body>
